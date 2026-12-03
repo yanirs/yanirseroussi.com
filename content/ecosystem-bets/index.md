@@ -13,13 +13,13 @@ editPost:
 disableShare: true
 ---
 
-## Coming soon...
+## Season one is now live!
 
-Ecosystem Bets will be a limited series of conversations with the people building and backing planetary resilience tech – commercially-viable technology that strengthens energy, industrial, and infrastructure systems while keeping us within planetary boundaries.
+Ecosystem Bets is a limited series of conversations with the people building and backing planetary resilience tech – commercially-viable technology that strengthens energy, industrial, and infrastructure systems while keeping us within planetary boundaries.
 
-Season one is in the works. In the meantime, you can:
-- Subscribe below for email notifications about the episodes, along with other posts from this website.
-- Check out [the dedicated Ecosystem Bets Substack site](https://ecosystembets.substack.com/), where you can find [the season intro post](https://ecosystembets.substack.com/p/introducing-ecosystem-bets) and links to subscribe to the podcast on your preferred platform.
+Season one is in the process of being recorded and released. You can:
+- Check out [the dedicated Ecosystem Bets Substack site](https://ecosystembets.substack.com/), where you can find all the episodes and show notes, along with links to subscribe to the podcast on your preferred platform.
+- Subscribe below for emails with occasional extended notes on the episodes (often less frequently than the episode releases; more of a digest), along with other posts from this website.
 - [Get in touch](/contact/) if you're building or backing something that belongs in the conversation.
 
 {{<subscribe_form>}}
