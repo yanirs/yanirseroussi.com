@@ -17,6 +17,7 @@ disableShare: true
 ---
 Talks and podcast appearances, saved here for future reference and for public benefit.
 
+  * [Ecosystem Bets: Conversations with builders and backers of planetary resilience tech](https://ecosystembets.substack.com/) (podcast launched late 2026 | [post explaining the background](https://yanirseroussi.com/2026/12/03/connecting-with-the-humans-behind-planetary-resilience-tech/))
   * [Securing AI Agents by Design](https://docs.google.com/presentation/d/1mrrcKgehO4HZD6YPrxOu7_keQf5Jm11NqQEZMzw-iwI/edit) (presented at [the Brisbane AI Paper Reading group](https://yanirseroussi.com/2025/08/08/beyond-good-vibes-securing-ai-agents-by-design/), August 2025)
   * [We Need More FLOPS: How to Fail with AI](https://yanirseroussi.com/2024/11/25/data-moats-stealthy-ai-and-more-ai-con-2024-notes/we-need-more-flops-how-to-fail-with-ai.pdf) (presented at [AI Con 2024](https://yanirseroussi.com/2024/11/25/data-moats-stealthy-ai-and-more-ai-con-2024-notes/))
   * [Podcast interview on my consulting focus and the reality of Data & AI projects](https://www.youtube.com/watch?v=6a-xYwKzCFA) with [Adam Massey](https://www.linkedin.com/in/amasseyadam/) ([summary post](https://yanirseroussi.com/2024/09/09/data-ai-humans-and-climate-carving-a-consulting-niche/))
