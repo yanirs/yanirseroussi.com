@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en" dir="auto">
+<html lang="en" dir="auto" data-theme="auto">
 
 <head><meta charset="utf-8">
 <meta http-equiv="X-UA-Compatible" content="IE=edge">
@@ -11,7 +11,7 @@
 <meta name="author" content="Yanir Seroussi">
 <link rel="canonical" href="https://yanirseroussi.com/2016/03/20/the-rise-of-greedy-robots/">
 <meta name="google-site-verification" content="aWlue7NGcj4dQpjOKJF7YKiAvw3JuHnq6aFqX6VwWAU">
-<link crossorigin="anonymous" href="/assets/css/stylesheet.d9b2012edeb8b63c0f9394061937f633514ab2f1fa01dbf016cf00b46ac4a45d.css" integrity="sha256-2bIBLt64tjwPk5QGGTf2M1FKsvH6AdvwFs8AtGrEpF0=" rel="preload stylesheet" as="style">
+<link crossorigin="anonymous" href="/assets/css/stylesheet.d2ac0330bc8680075617b0d41b239aa93e064c88c23c098f13c8654f8a0bebea.css" integrity="sha256-0qwDMLyGgAdWF7DUGyOaqT4GTIjCPAmPE8hlT4oL6&#43;o=" rel="preload stylesheet" as="style">
 <link rel="icon" href="https://yanirseroussi.com/favicon.ico">
 <link rel="icon" type="image/png" sizes="16x16" href="https://yanirseroussi.com/favicon-16x16.png">
 <link rel="icon" type="image/png" sizes="32x32" href="https://yanirseroussi.com/favicon-32x32.png">
@@ -40,27 +40,36 @@
                 --code-block-bg: rgb(46, 46, 51);
                 --code-bg: rgb(55, 56, 62);
                 --border: rgb(51, 51, 51);
+                color-scheme: dark;
             }
 
             .list {
                 background: var(--theme);
             }
 
-            .list:not(.dark)::-webkit-scrollbar-track {
-                background: 0 0;
-            }
-
-            .list:not(.dark)::-webkit-scrollbar-thumb {
-                border-color: var(--theme);
+            .toc {
+                background: var(--entry);
             }
         }
 
     </style>
-</noscript><meta property="og:url" content="https://yanirseroussi.com/2016/03/20/the-rise-of-greedy-robots/">
+</noscript>
+<script>
+    if (localStorage.getItem("pref-theme") === "dark") {
+        document.querySelector("html").dataset.theme = 'dark';
+    } else if (localStorage.getItem("pref-theme") === "light") {
+       document.querySelector("html").dataset.theme = 'light';
+    } else if (window.matchMedia('(prefers-color-scheme: dark)').matches) {
+        document.querySelector("html").dataset.theme = 'dark';
+    } else {
+        document.querySelector("html").dataset.theme = 'light';
+    }
+
+</script><meta property="og:url" content="https://yanirseroussi.com/2016/03/20/the-rise-of-greedy-robots/">
   <meta property="og:site_name" content="Yanir Seroussi – AI/ML Success Architect">
   <meta property="og:title" content="The rise of greedy robots">
   <meta property="og:description" content="Is artificial/machine intelligence a future threat? I argue that it’s already here, with greedy robots already dominating our lives.">
-  <meta property="og:locale" content="en-au">
+  <meta property="og:locale" content="en_au">
   <meta property="og:type" content="article">
     <meta property="article:section" content="posts">
     <meta property="article:published_time" content="2016-03-20T20:33:43+00:00">
@@ -73,8 +82,8 @@
     <meta property="og:image" content="https://yanirseroussi.com/2016/03/20/the-rise-of-greedy-robots/greedy-robot.jpg">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:image" content="https://yanirseroussi.com/2016/03/20/the-rise-of-greedy-robots/greedy-robot.jpg">
-<meta name="twitter:title" content="The rise of greedy robots">
-<meta name="twitter:description" content="Is artificial/machine intelligence a future threat? I argue that it&rsquo;s already here, with greedy robots already dominating our lives.">
+  <meta name="twitter:title" content="The rise of greedy robots">
+  <meta name="twitter:description" content="Is artificial/machine intelligence a future threat? I argue that it’s already here, with greedy robots already dominating our lives.">
 
 
 <script type="application/ld+json">
@@ -131,31 +140,19 @@
 }
 </script>
 </head>
-
-<body class="" id="top">
-<script>
-    if (localStorage.getItem("pref-theme") === "dark") {
-        document.body.classList.add('dark');
-    } else if (localStorage.getItem("pref-theme") === "light") {
-        document.body.classList.remove('dark')
-    } else if (window.matchMedia('(prefers-color-scheme: dark)').matches) {
-        document.body.classList.add('dark');
-    }
-
-</script>
-
-<header class="header">
-    <nav class="nav">
+<body id="top">
+    <header class="header">
+    <nav class="header-nav">
         <div class="logo">
             <a href="https://yanirseroussi.com/" accesskey="h" title="Yanir Seroussi – AI/ML Success Architect (Alt + H)">Yanir Seroussi – AI/ML Success Architect</a>
             <div class="logo-switches">
-                <button id="theme-toggle" accesskey="t" title="(Alt + T)">
-                    <svg id="moon" xmlns="http://www.w3.org/2000/svg" width="24" height="18" viewBox="0 0 24 24"
+                <button id="theme-toggle" class="theme-toggle" accesskey="t" title="(Alt + T)" aria-label="Toggle theme">
+                    <svg class="moon" xmlns="http://www.w3.org/2000/svg" width="17" height="17" viewBox="0 0 24 24"
                         fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
                         stroke-linejoin="round">
                         <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
                     </svg>
-                    <svg id="sun" xmlns="http://www.w3.org/2000/svg" width="24" height="18" viewBox="0 0 24 24"
+                    <svg class="sun" xmlns="http://www.w3.org/2000/svg" width="17" height="17" viewBox="0 0 24 24"
                         fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
                         stroke-linejoin="round">
                         <circle cx="12" cy="12" r="5"></circle>
@@ -178,7 +175,7 @@
                 <line x1="3" y1="18" x2="21" y2="18"></line>
             </svg>
         </button>
-        <ul class="menu hidden">
+        <ul id="menu" class="menu menu-closed">
             <li>
                 <a href="https://yanirseroussi.com/about/" title="About">
                     <span>About</span>
@@ -223,7 +220,7 @@
                 alt="">
         
 </figure>
-  <div class="post-content"><p>Given the impressive advancement of machine intelligence in recent years, many people have been speculating on what the future holds when it comes to the power and roles of robots in our society. Some have even <a href="http://www.theguardian.com/technology/2014/oct/27/elon-musk-artificial-intelligence-ai-biggest-existential-threat" target="_blank" rel="noopener">called for regulation of machine intelligence before it&rsquo;s too late</a>. My take on this issue is that there is no need to speculate – machine intelligence is already here, with greedy robots already dominating our lives.</p>
+  <div class="post-content md-content"><p>Given the impressive advancement of machine intelligence in recent years, many people have been speculating on what the future holds when it comes to the power and roles of robots in our society. Some have even <a href="http://www.theguardian.com/technology/2014/oct/27/elon-musk-artificial-intelligence-ai-biggest-existential-threat" target="_blank" rel="noopener">called for regulation of machine intelligence before it&rsquo;s too late</a>. My take on this issue is that there is no need to speculate – machine intelligence is already here, with greedy robots already dominating our lives.</p>
 <h2 id="machine-intelligence-or-artificial-intelligence">Machine intelligence or artificial intelligence?<a hidden class="anchor" aria-hidden="true" href="#machine-intelligence-or-artificial-intelligence">#</a></h2>
 <p>The problem with talking about <em>artificial</em> intelligence is that it creates an inflated expectation of machines that would be completely human-like – we won&rsquo;t have true artificial intelligence until we can create machines that are indistinguishable from humans. While the goal of mimicking human intelligence is certainly interesting, it is clear that we are very far from achieving it. We currently <a href="http://www.openworm.org/" target="_blank" rel="noopener">can&rsquo;t even fully simulate C. elegans, a 1mm worm with 302 neurons</a>. However, we do have machines that can perform tasks that require intelligence, where intelligence is defined as <a href="http://www.merriam-webster.com/dictionary/intelligence" target="_blank" rel="noopener">the ability to learn or understand things or to deal with new or difficult situations</a>. Unlike artificial intelligence, there is no doubt that <em>machine</em> intelligence already exists.</p>
 <p>Airplanes provide a famous example: we don&rsquo;t commonly think of them as performing artificial flight – they are machines that fly faster than any bird. Likewise, computers are super-intelligent machines. They can perform calculations that humans can&rsquo;t, store and recall enormous amounts of information, translate text, play Go, drive cars, and much more – all without requiring rest or food. The robots are here, and they are becoming increasingly useful and powerful.</p>
@@ -453,39 +450,57 @@
 
 <script>
   
+  
   const menuTrigger = document.querySelector("#menu-trigger");
   const menuElem = document.querySelector(".menu");
   menuTrigger.addEventListener("click", function () {
-    menuElem.classList.toggle("hidden");
+    menuElem.classList.toggle("menu-closed");
   });
   document.body.addEventListener('click', function (event) {
     if (!menuTrigger.contains(event.target)) {
-      menuElem.classList.add("hidden");
+      menuElem.classList.add("menu-closed");
     }
   });
 </script>
 
 
 <script>
-    let menu = document.getElementById('menu')
+    let menu = document.getElementById('menu');
     if (menu) {
-        menu.scrollLeft = localStorage.getItem("menu-scroll-position");
-        menu.onscroll = function () {
-            localStorage.setItem("menu-scroll-position", menu.scrollLeft);
+        
+        const scrollPosition = localStorage.getItem("menu-scroll-position");
+        if (scrollPosition) {
+            menu.scrollLeft = parseInt(scrollPosition, 10);
         }
+        
+        
+        let menuScrollTimeout;
+        menu.addEventListener("scroll", function () {
+            clearTimeout(menuScrollTimeout);
+            menuScrollTimeout = setTimeout(function () {
+                localStorage.setItem("menu-scroll-position", menu.scrollLeft);
+            }, 150);
+        }, { passive: true });
     }
 
     document.querySelectorAll('a[href^="#"]').forEach(anchor => {
         anchor.addEventListener("click", function (e) {
             e.preventDefault();
             var id = this.getAttribute("href").substr(1);
+            const target = document.querySelector(`[id='${decodeURIComponent(id)}']`);
             if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
-                document.querySelector(`[id='${decodeURIComponent(id)}']`).scrollIntoView({
+                target.scrollIntoView({
                     behavior: "smooth"
                 });
             } else {
-                document.querySelector(`[id='${decodeURIComponent(id)}']`).scrollIntoView();
+                target.scrollIntoView();
             }
+            
+            
+            if (target.tabIndex < 0 && !target.hasAttribute("tabindex")) {
+                target.setAttribute("tabindex", "-1");
+            }
+            target.focus({ preventScroll: true });
             if (id === "top") {
                 history.replaceState(null, null, " ");
             } else {
@@ -497,11 +512,12 @@
 </script>
 <script>
     document.getElementById("theme-toggle").addEventListener("click", () => {
-        if (document.body.className.includes("dark")) {
-            document.body.classList.remove('dark');
+        const html = document.querySelector("html");
+        if (html.dataset.theme === "dark") {
+            html.dataset.theme = 'light';
             localStorage.setItem("pref-theme", 'light');
         } else {
-            document.body.classList.add('dark');
+            html.dataset.theme = 'dark';
             localStorage.setItem("pref-theme", 'dark');
         }
     })

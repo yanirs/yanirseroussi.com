@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en" dir="auto">
+<html lang="en" dir="auto" data-theme="auto">
 
 <head><meta charset="utf-8">
 <meta http-equiv="X-UA-Compatible" content="IE=edge">
@@ -11,7 +11,7 @@
 <meta name="author" content="Yanir Seroussi">
 <link rel="canonical" href="https://yanirseroussi.com/til/2023/11/21/you-dont-need-a-proprietary-api-for-static-maps/">
 <meta name="google-site-verification" content="aWlue7NGcj4dQpjOKJF7YKiAvw3JuHnq6aFqX6VwWAU">
-<link crossorigin="anonymous" href="/assets/css/stylesheet.d9b2012edeb8b63c0f9394061937f633514ab2f1fa01dbf016cf00b46ac4a45d.css" integrity="sha256-2bIBLt64tjwPk5QGGTf2M1FKsvH6AdvwFs8AtGrEpF0=" rel="preload stylesheet" as="style">
+<link crossorigin="anonymous" href="/assets/css/stylesheet.d2ac0330bc8680075617b0d41b239aa93e064c88c23c098f13c8654f8a0bebea.css" integrity="sha256-0qwDMLyGgAdWF7DUGyOaqT4GTIjCPAmPE8hlT4oL6&#43;o=" rel="preload stylesheet" as="style">
 <link rel="icon" href="https://yanirseroussi.com/favicon.ico">
 <link rel="icon" type="image/png" sizes="16x16" href="https://yanirseroussi.com/favicon-16x16.png">
 <link rel="icon" type="image/png" sizes="32x32" href="https://yanirseroussi.com/favicon-32x32.png">
@@ -40,27 +40,36 @@
                 --code-block-bg: rgb(46, 46, 51);
                 --code-bg: rgb(55, 56, 62);
                 --border: rgb(51, 51, 51);
+                color-scheme: dark;
             }
 
             .list {
                 background: var(--theme);
             }
 
-            .list:not(.dark)::-webkit-scrollbar-track {
-                background: 0 0;
-            }
-
-            .list:not(.dark)::-webkit-scrollbar-thumb {
-                border-color: var(--theme);
+            .toc {
+                background: var(--entry);
             }
         }
 
     </style>
-</noscript><meta property="og:url" content="https://yanirseroussi.com/til/2023/11/21/you-dont-need-a-proprietary-api-for-static-maps/">
+</noscript>
+<script>
+    if (localStorage.getItem("pref-theme") === "dark") {
+        document.querySelector("html").dataset.theme = 'dark';
+    } else if (localStorage.getItem("pref-theme") === "light") {
+       document.querySelector("html").dataset.theme = 'light';
+    } else if (window.matchMedia('(prefers-color-scheme: dark)').matches) {
+        document.querySelector("html").dataset.theme = 'dark';
+    } else {
+        document.querySelector("html").dataset.theme = 'light';
+    }
+
+</script><meta property="og:url" content="https://yanirseroussi.com/til/2023/11/21/you-dont-need-a-proprietary-api-for-static-maps/">
   <meta property="og:site_name" content="Yanir Seroussi – AI/ML Success Architect">
   <meta property="og:title" content="You don&#39;t need a proprietary API for static maps">
   <meta property="og:description" content="For many use cases, libraries like cartopy are better than the likes of Mapbox and Google Maps.">
-  <meta property="og:locale" content="en-au">
+  <meta property="og:locale" content="en_au">
   <meta property="og:type" content="article">
     <meta property="article:section" content="til">
     <meta property="article:published_time" content="2023-11-21T06:00:00+00:00">
@@ -70,9 +79,10 @@
     <meta property="article:tag" content="Reef Life Survey">
     <meta property="article:tag" content="Software Engineering">
     <meta property="article:tag" content="Web Development">
-<meta name="twitter:card" content="summary">
-<meta name="twitter:title" content="You don&#39;t need a proprietary API for static maps">
-<meta name="twitter:description" content="For many use cases, libraries like cartopy are better than the likes of Mapbox and Google Maps.">
+
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="You don&#39;t need a proprietary API for static maps">
+  <meta name="twitter:description" content="For many use cases, libraries like cartopy are better than the likes of Mapbox and Google Maps.">
 
 
 <script type="application/ld+json">
@@ -129,31 +139,19 @@
 }
 </script>
 </head>
-
-<body class="" id="top">
-<script>
-    if (localStorage.getItem("pref-theme") === "dark") {
-        document.body.classList.add('dark');
-    } else if (localStorage.getItem("pref-theme") === "light") {
-        document.body.classList.remove('dark')
-    } else if (window.matchMedia('(prefers-color-scheme: dark)').matches) {
-        document.body.classList.add('dark');
-    }
-
-</script>
-
-<header class="header">
-    <nav class="nav">
+<body id="top">
+    <header class="header">
+    <nav class="header-nav">
         <div class="logo">
             <a href="https://yanirseroussi.com/" accesskey="h" title="Yanir Seroussi – AI/ML Success Architect (Alt + H)">Yanir Seroussi – AI/ML Success Architect</a>
             <div class="logo-switches">
-                <button id="theme-toggle" accesskey="t" title="(Alt + T)">
-                    <svg id="moon" xmlns="http://www.w3.org/2000/svg" width="24" height="18" viewBox="0 0 24 24"
+                <button id="theme-toggle" class="theme-toggle" accesskey="t" title="(Alt + T)" aria-label="Toggle theme">
+                    <svg class="moon" xmlns="http://www.w3.org/2000/svg" width="17" height="17" viewBox="0 0 24 24"
                         fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
                         stroke-linejoin="round">
                         <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
                     </svg>
-                    <svg id="sun" xmlns="http://www.w3.org/2000/svg" width="24" height="18" viewBox="0 0 24 24"
+                    <svg class="sun" xmlns="http://www.w3.org/2000/svg" width="17" height="17" viewBox="0 0 24 24"
                         fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
                         stroke-linejoin="round">
                         <circle cx="12" cy="12" r="5"></circle>
@@ -176,7 +174,7 @@
                 <line x1="3" y1="18" x2="21" y2="18"></line>
             </svg>
         </button>
-        <ul class="menu hidden">
+        <ul id="menu" class="menu menu-closed">
             <li>
                 <a href="https://yanirseroussi.com/about/" title="About">
                     <span>About</span>
@@ -204,7 +202,18 @@
 
 <article class="post-single">
   <header class="post-header">
-    <div class="breadcrumbs"><a href="https://yanirseroussi.com/">Home</a>&nbsp;»&nbsp;<a href="https://yanirseroussi.com/til/">TIL: Today I learned...</a></div>
+    <nav class="breadcrumbs" role="navigation" aria-label="Breadcrumb">
+            <a href="/">Home</a>
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                stroke-linecap="round" stroke-linejoin="round" class="feather feather-chevron-right">
+                <polyline points="9 18 15 12 9 6"></polyline>
+            </svg>
+            <a href="/til/">TIL: Today I learned...</a>
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+        stroke-linecap="round" stroke-linejoin="round" class="feather feather-chevron-right">
+        <polyline points="9 18 15 12 9 6"></polyline>
+    </svg>
+</nav>
     <h1 class="post-title entry-hint-parent">
       You don&#39;t need a proprietary API for static maps
     </h1>
@@ -212,7 +221,7 @@
 
 </div>
   </header> 
-  <div class="post-content"><p>In addition to my long-time volunteering as a scuba diver with <a href="https://reeflifesurvey.com/" target="_blank" rel="noopener">Reef Life Survey</a> (RLS), I&rsquo;ve been helping them with bits and pieces around data engineering / science / web work (<a href="https://yanirseroussi.com/2023/10/25/lessons-from-reluctant-data-engineering/">somewhat reluctantly</a>). A few months ago, we discovered an issue in the PDF field guides exported from <a href="https://reeflifesurvey.com/species/" target="_blank" rel="noopener">Reef Species of the World</a>: species distribution maps embedded in the PDFs were broken. This was due to a change in <a href="https://developers.google.com/maps/documentation/maps-static/overview" target="_blank" rel="noopener">Google&rsquo;s Static Maps API</a>, which became a paid feature.</p>
+  <div class="post-content md-content"><p>In addition to my long-time volunteering as a scuba diver with <a href="https://reeflifesurvey.com/" target="_blank" rel="noopener">Reef Life Survey</a> (RLS), I&rsquo;ve been helping them with bits and pieces around data engineering / science / web work (<a href="https://yanirseroussi.com/2023/10/25/lessons-from-reluctant-data-engineering/">somewhat reluctantly</a>). A few months ago, we discovered an issue in the PDF field guides exported from <a href="https://reeflifesurvey.com/species/" target="_blank" rel="noopener">Reef Species of the World</a>: species distribution maps embedded in the PDFs were broken. This was due to a change in <a href="https://developers.google.com/maps/documentation/maps-static/overview" target="_blank" rel="noopener">Google&rsquo;s Static Maps API</a>, which became a paid feature.</p>
 <p>While paying for the Google API would have been the simplest solution (and fairly cheap with appropriate caching), this was an opportunity to improve the static map functionality while removing the paid proprietary API dependency. For me, it was also an opportunity to learn a bit about geospatial analysis in Python, which I&rsquo;ve been curious about.</p>
 <p>A bit more context on the problem: Each of the species in the PDF field guides is shown with its distribution map, as recorded in the RLS dataset. Some species are widespread and common, like <a href="https://reeflifesurvey.com/species/labroides-dimidiatus/" target="_blank" rel="noopener"><em>Labroides dimidatus</em></a> (a cleaner wrasse that was recorded in over 4,000 sites). Unlike the maps presented on the web version, PDF maps are meant to fit a box that&rsquo;s about 4.5cm by 3.5cm when printed, so space is limited for on-map labels.</p>
 <p>An important limitation of the Google Static Maps API (which is shared by the cheaper Mapbox API) is that of request URL length. This isn&rsquo;t an issue for maps with a few custom features, but requesting a map with thousands of markers isn&rsquo;t feasible without reducing coordinate accuracy and clustering markers to reduce their number. This complicates the code that calls the static mapping API, and can easily lead to unexpected results, like fish found on dry land.</p>
@@ -395,39 +404,57 @@
 
 <script>
   
+  
   const menuTrigger = document.querySelector("#menu-trigger");
   const menuElem = document.querySelector(".menu");
   menuTrigger.addEventListener("click", function () {
-    menuElem.classList.toggle("hidden");
+    menuElem.classList.toggle("menu-closed");
   });
   document.body.addEventListener('click', function (event) {
     if (!menuTrigger.contains(event.target)) {
-      menuElem.classList.add("hidden");
+      menuElem.classList.add("menu-closed");
     }
   });
 </script>
 
 
 <script>
-    let menu = document.getElementById('menu')
+    let menu = document.getElementById('menu');
     if (menu) {
-        menu.scrollLeft = localStorage.getItem("menu-scroll-position");
-        menu.onscroll = function () {
-            localStorage.setItem("menu-scroll-position", menu.scrollLeft);
+        
+        const scrollPosition = localStorage.getItem("menu-scroll-position");
+        if (scrollPosition) {
+            menu.scrollLeft = parseInt(scrollPosition, 10);
         }
+        
+        
+        let menuScrollTimeout;
+        menu.addEventListener("scroll", function () {
+            clearTimeout(menuScrollTimeout);
+            menuScrollTimeout = setTimeout(function () {
+                localStorage.setItem("menu-scroll-position", menu.scrollLeft);
+            }, 150);
+        }, { passive: true });
     }
 
     document.querySelectorAll('a[href^="#"]').forEach(anchor => {
         anchor.addEventListener("click", function (e) {
             e.preventDefault();
             var id = this.getAttribute("href").substr(1);
+            const target = document.querySelector(`[id='${decodeURIComponent(id)}']`);
             if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
-                document.querySelector(`[id='${decodeURIComponent(id)}']`).scrollIntoView({
+                target.scrollIntoView({
                     behavior: "smooth"
                 });
             } else {
-                document.querySelector(`[id='${decodeURIComponent(id)}']`).scrollIntoView();
+                target.scrollIntoView();
             }
+            
+            
+            if (target.tabIndex < 0 && !target.hasAttribute("tabindex")) {
+                target.setAttribute("tabindex", "-1");
+            }
+            target.focus({ preventScroll: true });
             if (id === "top") {
                 history.replaceState(null, null, " ");
             } else {
@@ -439,11 +466,12 @@
 </script>
 <script>
     document.getElementById("theme-toggle").addEventListener("click", () => {
-        if (document.body.className.includes("dark")) {
-            document.body.classList.remove('dark');
+        const html = document.querySelector("html");
+        if (html.dataset.theme === "dark") {
+            html.dataset.theme = 'light';
             localStorage.setItem("pref-theme", 'light');
         } else {
-            document.body.classList.add('dark');
+            html.dataset.theme = 'dark';
             localStorage.setItem("pref-theme", 'dark');
         }
     })
