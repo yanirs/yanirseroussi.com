@@ -14,6 +14,8 @@
   word-break: keep-all;
   overflow-x: auto;
   white-space: nowrap;
+  /* Theme sets column-gap; keep item spacing via li+li margins as before. */
+  column-gap: 0;
 }
 
 .menu li+li {
@@ -27,6 +29,8 @@
 .menu .active {
   font-weight: 500;
   border-bottom: 2px solid currentColor;
+  /* Theme switched active to underline; keep the previous border style. */
+  text-decoration: none;
 }
 
 @media screen and (max-width: 768px) {
@@ -60,7 +64,7 @@
     margin: auto var(--gap);
   }
 
-  .menu.hidden {
+  .menu.menu-closed {
     display: none;
   }
 }

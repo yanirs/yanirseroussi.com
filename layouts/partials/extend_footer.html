@@ -11,14 +11,15 @@
 
 <script>
   // Set up the collapsible top-level menu.
+  // Use menu-closed (not hidden): PaperMod now defines a global .hidden utility.
   const menuTrigger = document.querySelector("#menu-trigger");
   const menuElem = document.querySelector(".menu");
   menuTrigger.addEventListener("click", function () {
-    menuElem.classList.toggle("hidden");
+    menuElem.classList.toggle("menu-closed");
   });
   document.body.addEventListener('click', function (event) {
     if (!menuTrigger.contains(event.target)) {
-      menuElem.classList.add("hidden");
+      menuElem.classList.add("menu-closed");
     }
   });
 </script>

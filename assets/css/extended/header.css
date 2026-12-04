@@ -6,6 +6,8 @@ header.header {
 
 header.header .logo {
   flex-wrap: unset;
+  /* Old theme put margin on .logo/#menu; new .header-nav uses padding instead. */
+  margin: auto var(--gap);
 }
 
 header.header .logo a {
@@ -13,10 +15,13 @@ header.header .logo a {
   font-weight: 400;
 }
 
-header.header .nav {
+header.header .header-nav {
   flex-wrap: unset;
   line-height: 1.4;
   text-align: center;
+  /* Match old .nav (no padding); logo/menu margins provide the inset. */
+  padding: 0;
+  column-gap: 0;
 }
 
 header.header button#theme-toggle {
