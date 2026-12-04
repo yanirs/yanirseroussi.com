@@ -11,7 +11,7 @@
 <meta name="author" content="Yanir Seroussi">
 <link rel="canonical" href="https://yanirseroussi.com/2020/08/24/many-is-not-enough-counting-simulations-to-bootstrap-the-right-way/">
 <meta name="google-site-verification" content="aWlue7NGcj4dQpjOKJF7YKiAvw3JuHnq6aFqX6VwWAU">
-<link crossorigin="anonymous" href="/assets/css/stylesheet.215656fff73c8244f9ff7d5a3bb5a82916d5593bb887388595c7f6af9980e48d.css" integrity="sha256-IVZW//c8gkT5/31aO7WoKRbVWTu4hziFlcf2r5mA5I0=" rel="preload stylesheet" as="style">
+<link crossorigin="anonymous" href="/assets/css/stylesheet.d9b2012edeb8b63c0f9394061937f633514ab2f1fa01dbf016cf00b46ac4a45d.css" integrity="sha256-2bIBLt64tjwPk5QGGTf2M1FKsvH6AdvwFs8AtGrEpF0=" rel="preload stylesheet" as="style">
 <link rel="icon" href="https://yanirseroussi.com/favicon.ico">
 <link rel="icon" type="image/png" sizes="16x16" href="https://yanirseroussi.com/favicon-16x16.png">
 <link rel="icon" type="image/png" sizes="32x32" href="https://yanirseroussi.com/favicon-32x32.png">
@@ -215,7 +215,7 @@
   </header> 
 <figure class="entry-cover">
             <img loading="eager"
-                srcset='https://yanirseroussi.com/2020/08/24/many-is-not-enough-counting-simulations-to-bootstrap-the-right-way/santa-counting_hu_6cbe6b92f9c058b1.jpg 360w,https://yanirseroussi.com/2020/08/24/many-is-not-enough-counting-simulations-to-bootstrap-the-right-way/santa-counting_hu_976987b9a9f85c4b.jpg 480w,https://yanirseroussi.com/2020/08/24/many-is-not-enough-counting-simulations-to-bootstrap-the-right-way/santa-counting_hu_f06ad7cc57b8b2f7.jpg 720w,https://yanirseroussi.com/2020/08/24/many-is-not-enough-counting-simulations-to-bootstrap-the-right-way/santa-counting_hu_c3e22133ccd39730.jpg 1080w,https://yanirseroussi.com/2020/08/24/many-is-not-enough-counting-simulations-to-bootstrap-the-right-way/santa-counting_hu_e8160f3b21447031.jpg 1500w,https://yanirseroussi.com/2020/08/24/many-is-not-enough-counting-simulations-to-bootstrap-the-right-way/santa-counting.jpg 4896w'
+                srcset='https://yanirseroussi.com/2020/08/24/many-is-not-enough-counting-simulations-to-bootstrap-the-right-way/santa-counting_hu_e8dc0146c3d9c222.jpg 360w,https://yanirseroussi.com/2020/08/24/many-is-not-enough-counting-simulations-to-bootstrap-the-right-way/santa-counting_hu_54692914711f37a2.jpg 480w,https://yanirseroussi.com/2020/08/24/many-is-not-enough-counting-simulations-to-bootstrap-the-right-way/santa-counting_hu_53b8e32d4c1d98b0.jpg 720w,https://yanirseroussi.com/2020/08/24/many-is-not-enough-counting-simulations-to-bootstrap-the-right-way/santa-counting_hu_dbca3343b003add3.jpg 1080w,https://yanirseroussi.com/2020/08/24/many-is-not-enough-counting-simulations-to-bootstrap-the-right-way/santa-counting_hu_1a846cbd38897a06.jpg 1500w,https://yanirseroussi.com/2020/08/24/many-is-not-enough-counting-simulations-to-bootstrap-the-right-way/santa-counting.jpg 4896w'
                 src="https://yanirseroussi.com/2020/08/24/many-is-not-enough-counting-simulations-to-bootstrap-the-right-way/santa-counting.jpg"
                 sizes="(min-width: 768px) 720px, 100vw"
                 width="4896" height="3264"
@@ -228,7 +228,7 @@
 <p>The idea of using simulations to test bootstrapped CIs came from Tim Hesterberg&rsquo;s <a href="https://arxiv.org/abs/1411.5279" target="_blank" rel="noopener">What Teachers Should Know about the Bootstrap</a>. The experiments presented in that paper used <code>num_simulations</code>=10,000, but it wasn&rsquo;t made clear why this number was chosen. This may have been due to space limitations or because this point is obvious to experienced statisticians. Embarrassingly, my approach of using fewer simulations without considering how they affect the observed CIs can be seen as a form of <a href="http://stats.org.uk/statistical-inference/TverskyKahneman1971.pdf" target="_blank" rel="noopener">Belief in The Law of Small Numbers</a>.</p>
 <p>Fortunately, it&rsquo;s not hard to move away from belief in the law of small numbers in this case: We can see a set of simulations as sampling from <code>Binomial(n=num_simulations, p=ci_level)</code>, where the number of &ldquo;successes&rdquo; is the number of simulations where the true population parameter falls in the CI returned by the CI algorithm. We can define our desired level of confidence in the simulation results as the <em>simulation confidence</em>, and use the simulation confidence interval of the binomial distribution to decide on a likely range for the observed CI level.</p>
 <p>To make this more concrete, here&rsquo;s a Python function that gives the observed CI level bounds for different values of <code>num_simulations</code>, given the <code>ci_level</code> and simulation confidence. The output from running this function with the default arguments is plotted below.</p>
-<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-python" data-lang="python"><span style="display:flex;"><span><span style="color:#f92672">import</span> numpy <span style="color:#66d9ef">as</span> np
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-python" data-lang="python"><span style="display:flex;"><span><span style="color:#f92672">import</span> numpy <span style="color:#66d9ef">as</span> np
 </span></span><span style="display:flex;"><span><span style="color:#f92672">import</span> pandas <span style="color:#66d9ef">as</span> pd
 </span></span><span style="display:flex;"><span><span style="color:#f92672">import</span> scipy.stats
 </span></span><span style="display:flex;"><span> 
@@ -311,30 +311,30 @@
         srcset="
           
             
-              https://yanirseroussi.com/2020/08/24/many-is-not-enough-counting-simulations-to-bootstrap-the-right-way/confidence-interval-simulation-bounds_hu_71daa887bc10b9e4.png 360w,
+              https://yanirseroussi.com/2020/08/24/many-is-not-enough-counting-simulations-to-bootstrap-the-right-way/confidence-interval-simulation-bounds_hu_ef818a779c03bd6e.png 360w,
             
           
             
-              https://yanirseroussi.com/2020/08/24/many-is-not-enough-counting-simulations-to-bootstrap-the-right-way/confidence-interval-simulation-bounds_hu_8c63052bd0542a41.png 480w,
+              https://yanirseroussi.com/2020/08/24/many-is-not-enough-counting-simulations-to-bootstrap-the-right-way/confidence-interval-simulation-bounds_hu_a06b8532f25bbd93.png 480w,
             
           
             
-              https://yanirseroussi.com/2020/08/24/many-is-not-enough-counting-simulations-to-bootstrap-the-right-way/confidence-interval-simulation-bounds_hu_38798281b3674b64.png 720w,
+              https://yanirseroussi.com/2020/08/24/many-is-not-enough-counting-simulations-to-bootstrap-the-right-way/confidence-interval-simulation-bounds_hu_a7fd91f205328afe.png 720w,
             
           
             
-              https://yanirseroussi.com/2020/08/24/many-is-not-enough-counting-simulations-to-bootstrap-the-right-way/confidence-interval-simulation-bounds_hu_208721c522019692.png 1080w,
+              https://yanirseroussi.com/2020/08/24/many-is-not-enough-counting-simulations-to-bootstrap-the-right-way/confidence-interval-simulation-bounds_hu_442d47c776bf5f84.png 1080w,
             
           
             
-              https://yanirseroussi.com/2020/08/24/many-is-not-enough-counting-simulations-to-bootstrap-the-right-way/confidence-interval-simulation-bounds_hu_bd8a2c1bc17576aa.png 1500w,
+              https://yanirseroussi.com/2020/08/24/many-is-not-enough-counting-simulations-to-bootstrap-the-right-way/confidence-interval-simulation-bounds_hu_a4452a5b131f9562.png 1500w,
             
           
         "
         
         
         
-          src="https://yanirseroussi.com/2020/08/24/many-is-not-enough-counting-simulations-to-bootstrap-the-right-way/confidence-interval-simulation-bounds_hu_7e95840987c5c19f.png"
+          src="https://yanirseroussi.com/2020/08/24/many-is-not-enough-counting-simulations-to-bootstrap-the-right-way/confidence-interval-simulation-bounds_hu_2b1ab7ac667c47d4.png"
         
       
         alt="Plot of observed CI bounds (ci_level=95%, simulation_confidence=99%)"loading="lazy"
@@ -394,30 +394,30 @@
         srcset="
           
             
-              https://yanirseroussi.com/2020/08/24/many-is-not-enough-counting-simulations-to-bootstrap-the-right-way/revenue-confidence-intervals-with-bounds_hu_e11837ff1ee42216.png 360w,
+              https://yanirseroussi.com/2020/08/24/many-is-not-enough-counting-simulations-to-bootstrap-the-right-way/revenue-confidence-intervals-with-bounds_hu_12ac138aa729287c.png 360w,
             
           
             
-              https://yanirseroussi.com/2020/08/24/many-is-not-enough-counting-simulations-to-bootstrap-the-right-way/revenue-confidence-intervals-with-bounds_hu_79ebf6644fcc0f20.png 480w,
+              https://yanirseroussi.com/2020/08/24/many-is-not-enough-counting-simulations-to-bootstrap-the-right-way/revenue-confidence-intervals-with-bounds_hu_4440ccb55b386323.png 480w,
             
           
             
-              https://yanirseroussi.com/2020/08/24/many-is-not-enough-counting-simulations-to-bootstrap-the-right-way/revenue-confidence-intervals-with-bounds_hu_adfa68b69746741c.png 720w,
+              https://yanirseroussi.com/2020/08/24/many-is-not-enough-counting-simulations-to-bootstrap-the-right-way/revenue-confidence-intervals-with-bounds_hu_e90bbe9d42e9b065.png 720w,
             
           
             
-              https://yanirseroussi.com/2020/08/24/many-is-not-enough-counting-simulations-to-bootstrap-the-right-way/revenue-confidence-intervals-with-bounds_hu_68b0593f0c32b46d.png 1080w,
+              https://yanirseroussi.com/2020/08/24/many-is-not-enough-counting-simulations-to-bootstrap-the-right-way/revenue-confidence-intervals-with-bounds_hu_ff0e1c450beaed79.png 1080w,
             
           
             
-              https://yanirseroussi.com/2020/08/24/many-is-not-enough-counting-simulations-to-bootstrap-the-right-way/revenue-confidence-intervals-with-bounds_hu_7b44bbb4ca4a03e2.png 1500w,
+              https://yanirseroussi.com/2020/08/24/many-is-not-enough-counting-simulations-to-bootstrap-the-right-way/revenue-confidence-intervals-with-bounds_hu_c7d20bb83882a83c.png 1500w,
             
           
         "
         
         
         
-          src="https://yanirseroussi.com/2020/08/24/many-is-not-enough-counting-simulations-to-bootstrap-the-right-way/revenue-confidence-intervals-with-bounds_hu_df709f47644cd321.png"
+          src="https://yanirseroussi.com/2020/08/24/many-is-not-enough-counting-simulations-to-bootstrap-the-right-way/revenue-confidence-intervals-with-bounds_hu_82ebf6775eb268aa.png"
         
       
         alt="Revenue confidence intervals with bounds"loading="lazy"

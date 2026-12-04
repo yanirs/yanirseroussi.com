@@ -11,7 +11,7 @@
 <meta name="author" content="Yanir Seroussi">
 <link rel="canonical" href="https://yanirseroussi.com/2025/08/08/beyond-good-vibes-securing-ai-agents-by-design/">
 <meta name="google-site-verification" content="aWlue7NGcj4dQpjOKJF7YKiAvw3JuHnq6aFqX6VwWAU">
-<link crossorigin="anonymous" href="/assets/css/stylesheet.215656fff73c8244f9ff7d5a3bb5a82916d5593bb887388595c7f6af9980e48d.css" integrity="sha256-IVZW//c8gkT5/31aO7WoKRbVWTu4hziFlcf2r5mA5I0=" rel="preload stylesheet" as="style">
+<link crossorigin="anonymous" href="/assets/css/stylesheet.d9b2012edeb8b63c0f9394061937f633514ab2f1fa01dbf016cf00b46ac4a45d.css" integrity="sha256-2bIBLt64tjwPk5QGGTf2M1FKsvH6AdvwFs8AtGrEpF0=" rel="preload stylesheet" as="style">
 <link rel="icon" href="https://yanirseroussi.com/favicon.ico">
 <link rel="icon" type="image/png" sizes="16x16" href="https://yanirseroussi.com/favicon-16x16.png">
 <link rel="icon" type="image/png" sizes="32x32" href="https://yanirseroussi.com/favicon-32x32.png">
@@ -214,7 +214,7 @@
   </header> 
 <figure class="entry-cover">
             <img loading="eager"
-                srcset='https://yanirseroussi.com/2025/08/08/beyond-good-vibes-securing-ai-agents-by-design/ai-security-versus-vibe-coding_hu_98fac2131e698a63.webp 360w,https://yanirseroussi.com/2025/08/08/beyond-good-vibes-securing-ai-agents-by-design/ai-security-versus-vibe-coding_hu_31322218ef79ab4a.webp 480w,https://yanirseroussi.com/2025/08/08/beyond-good-vibes-securing-ai-agents-by-design/ai-security-versus-vibe-coding_hu_6740c8822eac934c.webp 720w,https://yanirseroussi.com/2025/08/08/beyond-good-vibes-securing-ai-agents-by-design/ai-security-versus-vibe-coding_hu_81c93bc49c08f030.webp 1080w,https://yanirseroussi.com/2025/08/08/beyond-good-vibes-securing-ai-agents-by-design/ai-security-versus-vibe-coding.webp 1200w'
+                srcset='https://yanirseroussi.com/2025/08/08/beyond-good-vibes-securing-ai-agents-by-design/ai-security-versus-vibe-coding_hu_355377e3f31758fc.webp 360w,https://yanirseroussi.com/2025/08/08/beyond-good-vibes-securing-ai-agents-by-design/ai-security-versus-vibe-coding_hu_d7db59d2de1c36a8.webp 480w,https://yanirseroussi.com/2025/08/08/beyond-good-vibes-securing-ai-agents-by-design/ai-security-versus-vibe-coding_hu_31cdb66762f53888.webp 720w,https://yanirseroussi.com/2025/08/08/beyond-good-vibes-securing-ai-agents-by-design/ai-security-versus-vibe-coding_hu_496fa9b61f40d639.webp 1080w,https://yanirseroussi.com/2025/08/08/beyond-good-vibes-securing-ai-agents-by-design/ai-security-versus-vibe-coding.webp 1200w'
                 src="https://yanirseroussi.com/2025/08/08/beyond-good-vibes-securing-ai-agents-by-design/ai-security-versus-vibe-coding.webp"
                 sizes="(min-width: 768px) 720px, 100vw"
                 width="1200" height="630"
@@ -226,7 +226,8 @@ And the victims of those attacks aren&rsquo;t just scrappy new startups.
 Even established players like <a href="https://www.aim.security/lp/aim-labs-echoleak-blogpost" target="_blank" rel="noopener">Microsoft</a> and <a href="https://www.catonetworks.com/blog/cato-ctrl-poc-attack-targeting-atlassians-mcp/" target="_blank" rel="noopener">Atlassian</a> have released vulnerable AI software in recent months.</p>
 <p>On an individual level, even seasoned engineers such as <a href="https://en.wikipedia.org/wiki/Steve_Yegge" target="_blank" rel="noopener">Steve Yegge</a> can fall victim to complacency when using AI, as shown by <a href="https://x.com/steve_yegge/status/1946360175339974807" target="_blank" rel="noopener">this story</a> (emphasis mine):</p>
 <blockquote>
-<p>So one of my favorite things to do is give my coding agents more and more permissions and freedom, just to see how far I can push their productivity without going too far off the rails. It&rsquo;s a delicate balance. I haven&rsquo;t given them direct access to my bank account yet. But I did give one access to my Google Cloud production instances and systems. <strong>And it promptly wiped a production database password and locked my network.</strong></p></blockquote>
+<p>So one of my favorite things to do is give my coding agents more and more permissions and freedom, just to see how far I can push their productivity without going too far off the rails. It&rsquo;s a delicate balance. I haven&rsquo;t given them direct access to my bank account yet. But I did give one access to my Google Cloud production instances and systems. <strong>And it promptly wiped a production database password and locked my network.</strong></p>
+</blockquote>
 <p>Put together, this means that as of 2025, <strong>we can&rsquo;t trust AI agents to act securely, no matter how strict our prompts are.</strong></p>
 <p>To dive deeper into this topic, I recently led a discussion at <a href="https://events.humanitix.com/august-event-ai-paper-reading" target="_blank" rel="noopener">the Brisbane AI Paper Reading group</a> around <a href="https://arxiv.org/abs/2506.08837" target="_blank" rel="noopener">Design Patterns for Securing LLM Agents against Prompt Injections</a>.
 My slides are <a href="https://docs.google.com/presentation/d/1mrrcKgehO4HZD6YPrxOu7_keQf5Jm11NqQEZMzw-iwI/edit" target="_blank" rel="noopener">here</a>.
@@ -307,19 +308,19 @@ Users should be extra careful with all the shiny new agent products that require
         srcset="
           
             
-              https://yanirseroussi.com/2025/08/08/beyond-good-vibes-securing-ai-agents-by-design/ai-agent-lethal-trifecta-venn-diagram_hu_2f38b46f07935e3e.webp 360w,
+              https://yanirseroussi.com/2025/08/08/beyond-good-vibes-securing-ai-agents-by-design/ai-agent-lethal-trifecta-venn-diagram_hu_f1f752f78fa63f93.webp 360w,
             
           
             
-              https://yanirseroussi.com/2025/08/08/beyond-good-vibes-securing-ai-agents-by-design/ai-agent-lethal-trifecta-venn-diagram_hu_579e6f8451fd693b.webp 480w,
+              https://yanirseroussi.com/2025/08/08/beyond-good-vibes-securing-ai-agents-by-design/ai-agent-lethal-trifecta-venn-diagram_hu_2e3c6c2c53bf83f5.webp 480w,
             
           
             
-              https://yanirseroussi.com/2025/08/08/beyond-good-vibes-securing-ai-agents-by-design/ai-agent-lethal-trifecta-venn-diagram_hu_a33cabf8503dbae7.webp 720w,
+              https://yanirseroussi.com/2025/08/08/beyond-good-vibes-securing-ai-agents-by-design/ai-agent-lethal-trifecta-venn-diagram_hu_7fdf075e1b1ca642.webp 720w,
             
           
             
-              https://yanirseroussi.com/2025/08/08/beyond-good-vibes-securing-ai-agents-by-design/ai-agent-lethal-trifecta-venn-diagram_hu_e77798cddd0e1a8a.webp 1080w,
+              https://yanirseroussi.com/2025/08/08/beyond-good-vibes-securing-ai-agents-by-design/ai-agent-lethal-trifecta-venn-diagram_hu_958cd29d6ffff33f.webp 1080w,
             
           
             
@@ -330,7 +331,7 @@ Users should be extra careful with all the shiny new agent products that require
         
         
         
-          src="https://yanirseroussi.com/2025/08/08/beyond-good-vibes-securing-ai-agents-by-design/ai-agent-lethal-trifecta-venn-diagram_hu_75ad6222d952de.webp"
+          src="https://yanirseroussi.com/2025/08/08/beyond-good-vibes-securing-ai-agents-by-design/ai-agent-lethal-trifecta-venn-diagram_hu_178348f17f391d9c.webp"
         
       
         alt="Venn diagram of the AI agent lethal trifecta (described in the text)"loading="lazy"
@@ -394,30 +395,30 @@ While they exhibit greater intelligence than most humans on many fronts, they st
         srcset="
           
             
-              https://yanirseroussi.com/2025/08/08/beyond-good-vibes-securing-ai-agents-by-design/least-privilege-for-life_hu_b4aa0b4c7c872fd7.webp 360w,
+              https://yanirseroussi.com/2025/08/08/beyond-good-vibes-securing-ai-agents-by-design/least-privilege-for-life_hu_aa30170f700c8c4a.webp 360w,
             
           
             
-              https://yanirseroussi.com/2025/08/08/beyond-good-vibes-securing-ai-agents-by-design/least-privilege-for-life_hu_2ac9e36a53443e50.webp 480w,
+              https://yanirseroussi.com/2025/08/08/beyond-good-vibes-securing-ai-agents-by-design/least-privilege-for-life_hu_98175ddcaa8d05c3.webp 480w,
             
           
             
-              https://yanirseroussi.com/2025/08/08/beyond-good-vibes-securing-ai-agents-by-design/least-privilege-for-life_hu_f4619999eeaa7378.webp 720w,
+              https://yanirseroussi.com/2025/08/08/beyond-good-vibes-securing-ai-agents-by-design/least-privilege-for-life_hu_f09dab131ffbe764.webp 720w,
             
           
             
-              https://yanirseroussi.com/2025/08/08/beyond-good-vibes-securing-ai-agents-by-design/least-privilege-for-life_hu_75dc35d1fe716bcd.webp 1080w,
+              https://yanirseroussi.com/2025/08/08/beyond-good-vibes-securing-ai-agents-by-design/least-privilege-for-life_hu_e72cbba97bbcd179.webp 1080w,
             
           
             
-              https://yanirseroussi.com/2025/08/08/beyond-good-vibes-securing-ai-agents-by-design/least-privilege-for-life_hu_9593b9a1ca890b1.webp 1500w,
+              https://yanirseroussi.com/2025/08/08/beyond-good-vibes-securing-ai-agents-by-design/least-privilege-for-life_hu_a9b205718e1ca6d2.webp 1500w,
             
           
         "
         
         
         
-          src="https://yanirseroussi.com/2025/08/08/beyond-good-vibes-securing-ai-agents-by-design/least-privilege-for-life_hu_34f73f867fcfcaa0.webp"
+          src="https://yanirseroussi.com/2025/08/08/beyond-good-vibes-securing-ai-agents-by-design/least-privilege-for-life_hu_47c3f63d28dff87d.webp"
         
       
         alt="Least Privilege for Life slide (described in the text)"loading="lazy"
@@ -433,7 +434,8 @@ While they exhibit greater intelligence than most humans on many fronts, they st
 <li>What can go wrong?</li>
 <li>What are we going to do about it?</li>
 <li>Did we do a good enough job?</li>
-</ol></blockquote>
+</ol>
+</blockquote>
 <p>When answering these questions, we aim to balance security and utility based on the analysed threats.
 For example, if we designed a house with thick concrete walls and no doors or windows, its security would be high, but its utility would be low.
 In most places, houses with lockable doors and windows represent a good balance between security and utility: It isn&rsquo;t too cumbersome to lock all entry points and carry keys, and the level of security is reasonable for the likely threat of opportunistic break-ins.
@@ -532,30 +534,30 @@ The authors emphasise that while different design patterns apply based on the us
         srcset="
           
             
-              https://yanirseroussi.com/2025/08/08/beyond-good-vibes-securing-ai-agents-by-design/anti-prompt-injection-patterns-and-practices_hu_5a1ac2cae811fed6.webp 360w,
+              https://yanirseroussi.com/2025/08/08/beyond-good-vibes-securing-ai-agents-by-design/anti-prompt-injection-patterns-and-practices_hu_515667a57038070e.webp 360w,
             
           
             
-              https://yanirseroussi.com/2025/08/08/beyond-good-vibes-securing-ai-agents-by-design/anti-prompt-injection-patterns-and-practices_hu_9c7861a2e8f2beb9.webp 480w,
+              https://yanirseroussi.com/2025/08/08/beyond-good-vibes-securing-ai-agents-by-design/anti-prompt-injection-patterns-and-practices_hu_caea431fb17d9f2a.webp 480w,
             
           
             
-              https://yanirseroussi.com/2025/08/08/beyond-good-vibes-securing-ai-agents-by-design/anti-prompt-injection-patterns-and-practices_hu_24d8c21f75d4b53f.webp 720w,
+              https://yanirseroussi.com/2025/08/08/beyond-good-vibes-securing-ai-agents-by-design/anti-prompt-injection-patterns-and-practices_hu_78f922355fbc614e.webp 720w,
             
           
             
-              https://yanirseroussi.com/2025/08/08/beyond-good-vibes-securing-ai-agents-by-design/anti-prompt-injection-patterns-and-practices_hu_844e494c9c4c841d.webp 1080w,
+              https://yanirseroussi.com/2025/08/08/beyond-good-vibes-securing-ai-agents-by-design/anti-prompt-injection-patterns-and-practices_hu_f1026eeddd6111b4.webp 1080w,
             
           
             
-              https://yanirseroussi.com/2025/08/08/beyond-good-vibes-securing-ai-agents-by-design/anti-prompt-injection-patterns-and-practices_hu_c77f4600ca01f661.webp 1500w,
+              https://yanirseroussi.com/2025/08/08/beyond-good-vibes-securing-ai-agents-by-design/anti-prompt-injection-patterns-and-practices_hu_89dfb43d9b98b1e8.webp 1500w,
             
           
         "
         
         
         
-          src="https://yanirseroussi.com/2025/08/08/beyond-good-vibes-securing-ai-agents-by-design/anti-prompt-injection-patterns-and-practices_hu_7f0f645801e542b7.webp"
+          src="https://yanirseroussi.com/2025/08/08/beyond-good-vibes-securing-ai-agents-by-design/anti-prompt-injection-patterns-and-practices_hu_a1538655006ed8e6.webp"
         
       
         alt="All the design pattern slides in one image."loading="lazy"

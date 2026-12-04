@@ -11,7 +11,7 @@
 <meta name="author" content="Yanir Seroussi">
 <link rel="canonical" href="https://yanirseroussi.com/2019/01/08/hackers-beware-bootstrap-sampling-may-be-harmful/">
 <meta name="google-site-verification" content="aWlue7NGcj4dQpjOKJF7YKiAvw3JuHnq6aFqX6VwWAU">
-<link crossorigin="anonymous" href="/assets/css/stylesheet.215656fff73c8244f9ff7d5a3bb5a82916d5593bb887388595c7f6af9980e48d.css" integrity="sha256-IVZW//c8gkT5/31aO7WoKRbVWTu4hziFlcf2r5mA5I0=" rel="preload stylesheet" as="style">
+<link crossorigin="anonymous" href="/assets/css/stylesheet.d9b2012edeb8b63c0f9394061937f633514ab2f1fa01dbf016cf00b46ac4a45d.css" integrity="sha256-2bIBLt64tjwPk5QGGTf2M1FKsvH6AdvwFs8AtGrEpF0=" rel="preload stylesheet" as="style">
 <link rel="icon" href="https://yanirseroussi.com/favicon.ico">
 <link rel="icon" type="image/png" sizes="16x16" href="https://yanirseroussi.com/favicon-16x16.png">
 <link rel="icon" type="image/png" sizes="32x32" href="https://yanirseroussi.com/favicon-32x32.png">
@@ -216,7 +216,7 @@
   </header> 
 <figure class="entry-cover">
             <img loading="eager"
-                srcset='https://yanirseroussi.com/2019/01/08/hackers-beware-bootstrap-sampling-may-be-harmful/warning-signs_hu_968de537eca3ae8d.jpg 360w,https://yanirseroussi.com/2019/01/08/hackers-beware-bootstrap-sampling-may-be-harmful/warning-signs_hu_5c3bb32bb02c3ca4.jpg 480w,https://yanirseroussi.com/2019/01/08/hackers-beware-bootstrap-sampling-may-be-harmful/warning-signs_hu_989ba64af1b75ffa.jpg 720w,https://yanirseroussi.com/2019/01/08/hackers-beware-bootstrap-sampling-may-be-harmful/warning-signs_hu_668c80f6795ba683.jpg 1080w,https://yanirseroussi.com/2019/01/08/hackers-beware-bootstrap-sampling-may-be-harmful/warning-signs_hu_347003fc478ff8be.jpg 1500w,https://yanirseroussi.com/2019/01/08/hackers-beware-bootstrap-sampling-may-be-harmful/warning-signs.jpg 3531w'
+                srcset='https://yanirseroussi.com/2019/01/08/hackers-beware-bootstrap-sampling-may-be-harmful/warning-signs_hu_a3f77310e9ccc0db.jpg 360w,https://yanirseroussi.com/2019/01/08/hackers-beware-bootstrap-sampling-may-be-harmful/warning-signs_hu_d88498d702b23dc5.jpg 480w,https://yanirseroussi.com/2019/01/08/hackers-beware-bootstrap-sampling-may-be-harmful/warning-signs_hu_236029d84663ff82.jpg 720w,https://yanirseroussi.com/2019/01/08/hackers-beware-bootstrap-sampling-may-be-harmful/warning-signs_hu_29b9287c2677c04.jpg 1080w,https://yanirseroussi.com/2019/01/08/hackers-beware-bootstrap-sampling-may-be-harmful/warning-signs_hu_8de1afc95ecc3709.jpg 1500w,https://yanirseroussi.com/2019/01/08/hackers-beware-bootstrap-sampling-may-be-harmful/warning-signs.jpg 3531w'
                 src="https://yanirseroussi.com/2019/01/08/hackers-beware-bootstrap-sampling-may-be-harmful/warning-signs.jpg"
                 sizes="(min-width: 768px) 720px, 100vw"
                 width="3531" height="1200"
@@ -234,80 +234,83 @@
 <h2 id="pitfall-1-inaccurate-confidence-intervals">Pitfall #1: Inaccurate confidence intervals<a hidden class="anchor" aria-hidden="true" href="#pitfall-1-inaccurate-confidence-intervals">#</a></h2>
 <p><a href="https://en.wikipedia.org/wiki/Confidence_interval" target="_blank" rel="noopener">Confidence intervals</a> are a common way of quantifying the uncertainty in an estimate of a population parameter. The percentile method is one of the simplest bootstrapping approaches for generating confidence intervals. For example, let&rsquo;s say we have a data sample of size <code>n</code> and we want to estimate a 95% confidence interval for the population mean. We take <code>r</code> bootstrap <em>resamples</em> from the original data sample, where each resample is a sample with replacement of size <code>n</code>. We calculate the mean of each resample and store the means in a sorted array. We then return the 95% confidence interval as the values that fall at the <code>0.025r</code> and <code>0.975r</code> indices of the sorted array (i.e., the 2.5% and 97.5% percentiles). The following table shows what the first two resamples may look like for a data sample of size <code>n=5</code>.</p>
 <table>
-  <thead>
-      <tr>
-          <th></th>
-          <th>Original sample</th>
-          <th>Resample #1</th>
-          <th>Resample #2</th>
-          <th>&hellip;</th>
-      </tr>
-  </thead>
-  <tbody>
-      <tr>
-          <td><strong>Values</strong></td>
-          <td>10</td>
-          <td>30</td>
-          <td>20</td>
-          <td>&hellip;</td>
-      </tr>
-      <tr>
-          <td></td>
-          <td>12</td>
-          <td>20</td>
-          <td>20</td>
-          <td></td>
-      </tr>
-      <tr>
-          <td></td>
-          <td>20</td>
-          <td>12</td>
-          <td>30</td>
-          <td></td>
-      </tr>
-      <tr>
-          <td></td>
-          <td>30</td>
-          <td>12</td>
-          <td>30</td>
-          <td></td>
-      </tr>
-      <tr>
-          <td></td>
-          <td>45</td>
-          <td>45</td>
-          <td>30</td>
-          <td></td>
-      </tr>
-      <tr>
-          <td></td>
-          <td></td>
-          <td></td>
-          <td></td>
-          <td></td>
-      </tr>
-      <tr>
-          <td><strong>Mean</strong></td>
-          <td><em>23.4</em></td>
-          <td><em>23.8</em></td>
-          <td><em>26</em></td>
-          <td><em>&hellip;</em></td>
-      </tr>
-  </tbody>
+	<thead>
+			<tr>
+					<th></th>
+					<th>Original sample</th>
+					<th>Resample #1</th>
+					<th>Resample #2</th>
+					<th>&hellip;</th>
+			</tr>
+	</thead>
+	<tbody>
+			<tr>
+					<td><strong>Values</strong></td>
+					<td>10</td>
+					<td>30</td>
+					<td>20</td>
+					<td>&hellip;</td>
+			</tr>
+			<tr>
+					<td></td>
+					<td>12</td>
+					<td>20</td>
+					<td>20</td>
+					<td></td>
+			</tr>
+			<tr>
+					<td></td>
+					<td>20</td>
+					<td>12</td>
+					<td>30</td>
+					<td></td>
+			</tr>
+			<tr>
+					<td></td>
+					<td>30</td>
+					<td>12</td>
+					<td>30</td>
+					<td></td>
+			</tr>
+			<tr>
+					<td></td>
+					<td>45</td>
+					<td>45</td>
+					<td>30</td>
+					<td></td>
+			</tr>
+			<tr>
+					<td></td>
+					<td></td>
+					<td></td>
+					<td></td>
+					<td></td>
+			</tr>
+			<tr>
+					<td><strong>Mean</strong></td>
+					<td><em>23.4</em></td>
+					<td><em>23.8</em></td>
+					<td><em>26</em></td>
+					<td><em>&hellip;</em></td>
+			</tr>
+	</tbody>
 </table>
 <p>The percentile method is nice and simple. Any programmer should be able to easily implement it in their favourite programming language, assuming <a href="https://blog.codinghorror.com/why-cant-programmers-program/" target="_blank" rel="noopener">they can actually program</a>. Unfortunately, <strong>this method is just not accurate enough for small sample sizes</strong>. Quoting Hesterberg (emphasis mine):</p>
 <blockquote>
-<p>The sample sizes needed for different intervals to satisfy the &ldquo;reasonably accurate&rdquo; (off by no more than 10% on each side) criterion are: n ≥ 101 for the bootstrap t, 220 for the skewness-adjusted t statistic, 2,235 for expanded percentile, <b style="font-weight:700;">2,383 for percentile</b>, 4,815 for ordinary t (which I have rounded up to 5,000 above), 5,063 for t with bootstrap standard errors and something over 8,000 for the reverse percentile method.</p></blockquote>
+<p>The sample sizes needed for different intervals to satisfy the &ldquo;reasonably accurate&rdquo; (off by no more than 10% on each side) criterion are: n ≥ 101 for the bootstrap t, 220 for the skewness-adjusted t statistic, 2,235 for expanded percentile, <b style="font-weight:700;">2,383 for percentile</b>, 4,815 for ordinary t (which I have rounded up to 5,000 above), 5,063 for t with bootstrap standard errors and something over 8,000 for the reverse percentile method.</p>
+</blockquote>
 <p>In <a href="https://storage.googleapis.com/pub-tools-public-publication-data/pdf/44859.pdf" target="_blank" rel="noopener">a shorter version of the paper cited above</a>, Hesterberg concludes that:</p>
 <blockquote>
-<p>In practice, implementing some of the more accurate bootstrap methods is difficult (especially those not described here), and people should use a package rather than attempt this themselves.</p></blockquote>
+<p>In practice, implementing some of the more accurate bootstrap methods is difficult (especially those not described here), and people should use a package rather than attempt this themselves.</p>
+</blockquote>
 <p>In short, <strong>make sure you&rsquo;re using an accurate method for estimating confidence intervals when dealing with sample sizes of less than a few thousand values</strong>. Using a package is a great idea, but unfortunately I don&rsquo;t know of any Python bootstrapping package that is feature-complete: <a href="https://github.com/bashtage/arch/" target="_blank" rel="noopener">ARCH</a> and <a href="https://github.com/cgevans/scikits-bootstrap/" target="_blank" rel="noopener">scikits-bootstrap</a> support advanced confidence interval methods but don&rsquo;t support analysis of two samples of uneven sizes, while <a href="https://github.com/facebookincubator/bootstrapped/" target="_blank" rel="noopener">bootstrapped</a> works with samples of uneven sizes but only supports the percentile and the reverse percentile method (which Hesterberg found to be even less accurate). If you know of any better Python packages, please let me know! (I don&rsquo;t use R, but I suspect the situation is better there). <strong>Update</strong>: <a href="https://github.com/bashtage/arch/releases/tag/4.8.0" target="_blank" rel="noopener">ARCH now supports</a> analysis of samples of uneven sizes <a href="https://github.com/bashtage/arch/issues/260" target="_blank" rel="noopener">following an issue I reported</a>. It seems to be the best Python bootstrapping package, so I recommend using it.</p>
 <h2 id="pitfall-2-not-enough-resamples">Pitfall #2: Not enough resamples<a hidden class="anchor" aria-hidden="true" href="#pitfall-2-not-enough-resamples">#</a></h2>
 <p>Accurate bootstrap estimates require a large number of resamples. Many code snippets use 1,000 resamples, probably because it looks like a large number. However, <em>seeming</em> large isn&rsquo;t enough. Quoting Hesterberg again:</p>
 <blockquote>
 <p>For both the bootstrap and permutation tests, the number of resamples needs to be 15,000 or more, for 95% probability that simulation-based one-sided levels fall within 10% of the true values, for 95% intervals and 5% tests. I recommend r = 10,000 for routine use, and more when accuracy matters.</p>
 <p>[&hellip;]</p>
-<p>We want decisions to depend on the data, not random variation in the Monte Carlo implementation. We used r = 500,000 in the Verizon project.</p></blockquote>
+<p>We want decisions to depend on the data, not random variation in the Monte Carlo implementation. We used r = 500,000 in the Verizon project.</p>
+</blockquote>
 <p>That&rsquo;s right, half a million resamples! Accuracy mattered in the Verizon case, as the results of the analysis determined whether large penalties were paid or not. In short, <strong>use at least 10-15,000 resamples to be safe</strong>. Don&rsquo;t use 1,000.</p>
 <h2 id="pitfall-3-comparison-of-single-sample-confidence-intervals">Pitfall #3: Comparison of single-sample confidence intervals<a hidden class="anchor" aria-hidden="true" href="#pitfall-3-comparison-of-single-sample-confidence-intervals">#</a></h2>
 <p>Confidence intervals are commonly used to decide if the difference between two samples is statistically significant. Bootstrapping provides a straightforward way of estimating confidence intervals without making assumptions about the way the data was generated. For example, given two samples, we can obtain confidence intervals for the mean of each sample and end up with a plot like this:</p>
@@ -360,15 +363,15 @@
         srcset="
           
             
-              https://yanirseroussi.com/2019/01/08/hackers-beware-bootstrap-sampling-may-be-harmful/overlapping-confidence-intervals_hu_6f53c0a1cd45e1b5.png 360w,
+              https://yanirseroussi.com/2019/01/08/hackers-beware-bootstrap-sampling-may-be-harmful/overlapping-confidence-intervals_hu_14ce684924b5c6bb.png 360w,
             
           
             
-              https://yanirseroussi.com/2019/01/08/hackers-beware-bootstrap-sampling-may-be-harmful/overlapping-confidence-intervals_hu_f968c74dc454c925.png 480w,
+              https://yanirseroussi.com/2019/01/08/hackers-beware-bootstrap-sampling-may-be-harmful/overlapping-confidence-intervals_hu_f2ac0caa4a335567.png 480w,
             
           
             
-              https://yanirseroussi.com/2019/01/08/hackers-beware-bootstrap-sampling-may-be-harmful/overlapping-confidence-intervals_hu_6128dea5e140e63a.png 720w,
+              https://yanirseroussi.com/2019/01/08/hackers-beware-bootstrap-sampling-may-be-harmful/overlapping-confidence-intervals_hu_6e8d368b16b266bf.png 720w,
             
           
             
@@ -379,7 +382,7 @@
         
         
         
-          src="https://yanirseroussi.com/2019/01/08/hackers-beware-bootstrap-sampling-may-be-harmful/overlapping-confidence-intervals_hu_6ce7c8a79a65b059.png"
+          src="https://yanirseroussi.com/2019/01/08/hackers-beware-bootstrap-sampling-may-be-harmful/overlapping-confidence-intervals_hu_1bf321323bb68a0a.png"
         
       
         alt="Overlapping confidence intervals"loading="lazy"
@@ -438,15 +441,15 @@
         srcset="
           
             
-              https://yanirseroussi.com/2019/01/08/hackers-beware-bootstrap-sampling-may-be-harmful/overlapping-confidence-intervals-significant-difference_hu_f74faf0a1cd2034.png 360w,
+              https://yanirseroussi.com/2019/01/08/hackers-beware-bootstrap-sampling-may-be-harmful/overlapping-confidence-intervals-significant-difference_hu_49499f8748d8df56.png 360w,
             
           
             
-              https://yanirseroussi.com/2019/01/08/hackers-beware-bootstrap-sampling-may-be-harmful/overlapping-confidence-intervals-significant-difference_hu_ea2d16ab6ee52700.png 480w,
+              https://yanirseroussi.com/2019/01/08/hackers-beware-bootstrap-sampling-may-be-harmful/overlapping-confidence-intervals-significant-difference_hu_cae573f56ad03f31.png 480w,
             
           
             
-              https://yanirseroussi.com/2019/01/08/hackers-beware-bootstrap-sampling-may-be-harmful/overlapping-confidence-intervals-significant-difference_hu_a061428161bd5098.png 720w,
+              https://yanirseroussi.com/2019/01/08/hackers-beware-bootstrap-sampling-may-be-harmful/overlapping-confidence-intervals-significant-difference_hu_b14621c8a3716e5f.png 720w,
             
           
             
@@ -457,7 +460,7 @@
         
         
         
-          src="https://yanirseroussi.com/2019/01/08/hackers-beware-bootstrap-sampling-may-be-harmful/overlapping-confidence-intervals-significant-difference_hu_e3316aeab3bb5318.png"
+          src="https://yanirseroussi.com/2019/01/08/hackers-beware-bootstrap-sampling-may-be-harmful/overlapping-confidence-intervals-significant-difference_hu_565af379c8d846c3.png"
         
       
         alt="Overlapping significance intervals with a statistically significant difference"loading="lazy"
@@ -518,11 +521,11 @@
         srcset="
           
             
-              https://yanirseroussi.com/2019/01/08/hackers-beware-bootstrap-sampling-may-be-harmful/dont-believe-everything-you-read-on-the-internet-lincoln_hu_fbce05c5dd584fa6.jpg 360w,
+              https://yanirseroussi.com/2019/01/08/hackers-beware-bootstrap-sampling-may-be-harmful/dont-believe-everything-you-read-on-the-internet-lincoln_hu_6a0063fc617102ae.jpg 360w,
             
           
             
-              https://yanirseroussi.com/2019/01/08/hackers-beware-bootstrap-sampling-may-be-harmful/dont-believe-everything-you-read-on-the-internet-lincoln_hu_c0eab3be6dce04d8.jpg 480w,
+              https://yanirseroussi.com/2019/01/08/hackers-beware-bootstrap-sampling-may-be-harmful/dont-believe-everything-you-read-on-the-internet-lincoln_hu_6b4248776cbdda4.jpg 480w,
             
           
             

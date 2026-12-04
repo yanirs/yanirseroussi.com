@@ -11,7 +11,7 @@
 <meta name="author" content="Yanir Seroussi">
 <link rel="canonical" href="https://yanirseroussi.com/2014/08/24/how-to-almost-win-kaggle-competitions/">
 <meta name="google-site-verification" content="aWlue7NGcj4dQpjOKJF7YKiAvw3JuHnq6aFqX6VwWAU">
-<link crossorigin="anonymous" href="/assets/css/stylesheet.215656fff73c8244f9ff7d5a3bb5a82916d5593bb887388595c7f6af9980e48d.css" integrity="sha256-IVZW//c8gkT5/31aO7WoKRbVWTu4hziFlcf2r5mA5I0=" rel="preload stylesheet" as="style">
+<link crossorigin="anonymous" href="/assets/css/stylesheet.d9b2012edeb8b63c0f9394061937f633514ab2f1fa01dbf016cf00b46ac4a45d.css" integrity="sha256-2bIBLt64tjwPk5QGGTf2M1FKsvH6AdvwFs8AtGrEpF0=" rel="preload stylesheet" as="style">
 <link rel="icon" href="https://yanirseroussi.com/favicon.ico">
 <link rel="icon" type="image/png" sizes="16x16" href="https://yanirseroussi.com/favicon-16x16.png">
 <link rel="icon" type="image/png" sizes="32x32" href="https://yanirseroussi.com/favicon-32x32.png">
@@ -452,7 +452,7 @@
     </div>
     <div class="comment-body post-content">
       <p>Good point. What I was referring to are scenarios where local validation is unreliable.</p>
-<p>For example, in the Arabic writer identification competition (<a href="http://blog.kaggle.com/2012/04/29/on-diffusion-kernels-histograms-and-arabic-writer-identification/%29" target="_blank" rel="noopener">http://blog.kaggle.com/2012/04/29/on-diffusion-kernels-histograms-and-arabic-writer-identification/)</a>, each of the 204 writers had only two training paragraphs (all containing the same text), while the test/leaderboard instances were a third paragraph with different content. I tried many forms of local validation but none of them yielded results that were consistent with the leaderboard, so I ended up relying on the leaderboard score.</p>
+<p>For example, in the Arabic writer identification competition (<a href="http://blog.kaggle.com/2012/04/29/on-diffusion-kernels-histograms-and-arabic-writer-identification/" target="_blank" rel="noopener">http://blog.kaggle.com/2012/04/29/on-diffusion-kernels-histograms-and-arabic-writer-identification/</a>), each of the 204 writers had only two training paragraphs (all containing the same text), while the test/leaderboard instances were a third paragraph with different content. I tried many forms of local validation but none of them yielded results that were consistent with the leaderboard, so I ended up relying on the leaderboard score.</p>
 
     </div>
   </div>
@@ -517,7 +517,7 @@
 <p>Most text classification problems are hard to visualise. If, for example, you use bag of words (or n-grams) as your feature set, you could just print the top words for each label, or the top words that vary between labels. Another thing to look at would be commonalities between misclassified instances &ndash; these could be dependent on the content of the texts or their length.</p>
 <p>Examples:</p>
 <ul>
-<li>In the Greek Media Monitoring competition (<a href="http://yanirseroussi.com/2014/10/07/greek-media-monitoring-kaggle-competition-my-approach/%29">http://yanirseroussi.com/2014/10/07/greek-media-monitoring-kaggle-competition-my-approach/)</a>, I found that &lsquo;Despite being manually annotated, the data isn’t very clean. Issues include identical texts that have different labels, empty articles, and articles with very few words. For example, the training set includes ten “articles” with a single word. Five of these articles have the word 68839, but each of these five was given a different label.&rsquo; &ndash; this was discovered by just printing some summary statistics and looking at misclassified instances</li>
+<li>In the Greek Media Monitoring competition (<a href="http://yanirseroussi.com/2014/10/07/greek-media-monitoring-kaggle-competition-my-approach/">http://yanirseroussi.com/2014/10/07/greek-media-monitoring-kaggle-competition-my-approach/</a>), I found that &lsquo;Despite being manually annotated, the data isn’t very clean. Issues include identical texts that have different labels, empty articles, and articles with very few words. For example, the training set includes ten “articles” with a single word. Five of these articles have the word 68839, but each of these five was given a different label.&rsquo; &ndash; this was discovered by just printing some summary statistics and looking at misclassified instances</li>
 <li>Looking into the raw data behind one of the widely-used sentiment analysis datasets, I found an issue that was overlooked by many other people who used the dataset: <a href="http://www.cs.cornell.edu/people/pabo/movie-review-data/" target="_blank" rel="noopener">http://www.cs.cornell.edu/people/pabo/movie-review-data/</a> (look for the comment with my name &ndash; found four years after the original dataset was published)</li>
 </ul>
 <p>I hope this helps.</p>
